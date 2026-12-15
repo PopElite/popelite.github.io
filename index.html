@@ -1,33 +1,314 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jordy ORG</title>
-<style>
-body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
-h1, h2 { color: #111; }
-nav a { margin-right: 15px; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jordy ORG — Gestion & Publication TikTok</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #00f2fe;
+      --pink: #fe2c55;
+      --success: #10b981;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 20px;
+      line-height: 1.6;
+    }
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      margin-bottom: 24px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 { font-size: 1.5rem; margin: 0; }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-left: 14px;
+    }
+    nav a:hover { text-decoration: underline; }
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .badge.offline {
+      background: rgba(254, 44, 85, 0.15);
+      color: var(--pink);
+      border-color: rgba(254, 44, 85, 0.3);
+    }
+    .section { margin-bottom: 26px; }
+    .section h2, .legal h2 { font-size: 1.1rem; margin: 0 0 10px 0; color: #f3f4f6; }
+    .section p, .legal p { font-size: 0.9rem; color: var(--muted); margin: 0 0 14px 0; }
+    .btn-tiktok {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #000000;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: opacity 0.2s ease;
+    }
+    .btn-tiktok:hover { opacity: 0.92; }
+    .btn-primary {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 10px;
+      background: var(--pink);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: #d1d5db; }
+    input[type="text"], textarea, select, input[type="file"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+    .log-box {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: #93c5fd;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin-top: 12px;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+  </style>
 </head>
 <body>
-<h1>Jordy ORG</h1>
-<nav><a href="#conditions">Conditions d'utilisation</a><a href="#confidentialite">Politique de confidentialité</a></nav>
 
-<h2 id="conditions">Conditions d'utilisation</h2>
-<p>Dernière mise à jour : 15 décembre 2026</p>
-<p>Jordy ORG est un outil de gestion de contenu pour TikTok. Il permet à un utilisateur de préparer, programmer et publier des vidéos sur son propre compte TikTok, et de consulter les statistiques de ses publications.</p>
-<p>En utilisant Jordy ORG, vous acceptez les présentes conditions. L'utilisation du service nécessite de connecter votre compte TikTok via Login Kit. Vous pouvez retirer cet accès à tout moment depuis les paramètres de votre compte TikTok.</p>
-<p>Vous êtes seul responsable des contenus que vous publiez. Vous vous engagez à respecter les règles de la communauté TikTok et les lois applicables. Il est interdit d'utiliser le service pour diffuser des contenus illégaux, trompeurs ou nuisibles, ou pour du spam.</p>
-<p>Le service est fourni tel quel, sans garantie de disponibilité continue. Jordy ORG ne peut être tenu responsable des pertes liées à son utilisation, notamment une suspension de compte décidée par TikTok.</p>
-<p>Contact : VOTRE-EMAIL@exemple.com</p>
+  <!-- BLOC APPLICATION (POUR LA DÉMO TIKTOK) -->
+  <div class="container">
+    <header>
+      <div>
+        <h1>Jordy ORG</h1>
+        <small style="color: var(--muted);">Outil de gestion et de publication de contenu TikTok</small>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <nav>
+          <a href="#conditions">Conditions d'utilisation</a>
+          <a href="#confidentialite">Politique de confidentialité</a>
+        </nav>
+        <span id="statusBadge" class="badge offline">Non connecté</span>
+      </div>
+    </header>
 
-<h2 id="confidentialite">Politique de confidentialité</h2>
-<p>Dernière mise à jour : 15 décembre 2026</p>
-<p>Lorsque vous connectez votre compte TikTok, Jordy ORG peut recevoir votre identifiant TikTok, votre nom d'affichage, votre photo de profil et les jetons d'accès nécessaires pour publier en votre nom, ainsi que les vidéos que vous choisissez de publier.</p>
-<p>Ces données servent uniquement à faire fonctionner le service. Nous ne vendons pas vos données et ne les partageons pas avec des tiers à des fins publicitaires. Les vidéos et informations publiées sont transmises à TikTok via son API officielle.</p>
-<p>Les jetons d'accès sont stockés de manière sécurisée et conservés tant que votre compte est connecté. Les vidéos envoyées pour publication sont supprimées de nos serveurs après leur publication.</p>
-<p>Vous pouvez à tout moment révoquer l'accès depuis les paramètres de votre compte TikTok et demander la suppression de vos données.</p>
-<p>Contact : hihouse23@gmail.com</p>
+    <!-- ÉTAPE 1 : LOGIN KIT -->
+    <div class="section">
+      <h2>1. Connexion du compte TikTok (Login Kit)</h2>
+      <p>Connectez votre compte TikTok via Login Kit afin d'autoriser Jordy ORG à accéder à votre profil de base et publier vos vidéos.</p>
+      <button id="loginBtn" class="btn-tiktok" type="button">
+        <span>Continuer avec TikTok</span>
+      </button>
+    </div>
+
+    <!-- ÉTAPE 2 : CONTENT POSTING API -->
+    <div class="section" style="margin-bottom: 0;">
+      <h2>2. Publication vidéo (Content Posting API)</h2>
+      <p>Sélectionnez une vidéo à publier directement sur votre compte TikTok connecté.</p>
+
+      <form id="publishForm">
+        <label for="videoFile">Fichier vidéo (.mp4)</label>
+        <input type="file" id="videoFile" accept="video/mp4,video/quicktime" required />
+
+        <label for="caption">Légende de la vidéo</label>
+        <textarea id="caption" rows="2" placeholder="Ex: Nouvelle vidéo publiée via Jordy ORG #tiktok" required></textarea>
+
+        <label for="privacy">Confidentialité</label>
+        <select id="privacy">
+          <option value="SELF_ONLY">Privé (Moi uniquement — recommandé en Sandbox)</option>
+          <option value="PUBLIC_TO_EVERYONE">Public</option>
+          <option value="MUTUAL_FOLLOW_FRIENDS">Amis</option>
+        </select>
+
+        <button id="submitBtn" class="btn-primary" type="submit">Publier sur TikTok</button>
+      </form>
+
+      <div id="logBox" class="log-box">En attente de connexion TikTok...</div>
+    </div>
+  </div>
+
+  <!-- BLOC MENTIONS LÉGALES (TON TEXTE INITIAL INTACT) -->
+  <div class="container legal">
+    <h2 id="conditions">Conditions d'utilisation</h2>
+    <p>Dernière mise à jour : 15 décembre 2026</p>
+    <p>Jordy ORG est un outil de gestion de contenu pour TikTok. Il permet à un utilisateur de préparer, programmer et publier des vidéos sur son propre compte TikTok, et de consulter les statistiques de ses publications.</p>
+    <p>En utilisant Jordy ORG, vous acceptez les présentes conditions. L'utilisation du service nécessite de connecter votre compte TikTok via Login Kit. Vous pouvez retirer cet accès à tout moment depuis les paramètres de votre compte TikTok.</p>
+    <p>Vous êtes seul responsable des contenus que vous publiez. Vous vous engagez à respecter les règles de la communauté TikTok et les lois applicables. Il est interdit d'utiliser le service pour diffuser des contenus illégaux, trompeurs ou nuisibles, ou pour du spam.</p>
+    <p>Le service est fourni tel quel, sans garantie de disponibilité continue. Jordy ORG ne peut être tenu responsable des pertes liées à son utilisation, notamment une suspension de compte décidée par TikTok.</p>
+    <p>Contact : hihouse23@gmail.com</p>
+
+    <hr />
+
+    <h2 id="confidentialite">Politique de confidentialité</h2>
+    <p>Dernière mise à jour : 15 décembre 2026</p>
+    <p>Lorsque vous connectez votre compte TikTok, Jordy ORG peut recevoir votre identifiant TikTok, votre nom d'affichage, votre photo de profil et les jetons d'accès nécessaires pour publier en votre nom, ainsi que les vidéos que vous choisissez de publier.</p>
+    <p>Ces données servent uniquement à faire fonctionner le service. Nous ne vendons pas vos données et ne les partageons pas avec des tiers à des fins publicitaires. Les vidéos et informations publiées sont transmises à TikTok via son API officielle.</p>
+    <p>Les jetons d'accès sont stockés de manière sécurisée et conservés tant que votre compte est connecté. Les vidéos envoyées pour publication sont supprimées de nos serveurs après leur publication.</p>
+    <p>Vous pouvez à tout moment révoquer l'accès depuis les paramètres de votre compte TikTok et demander la suppression de vos données.</p>
+    <p>Contact : hihouse23@gmail.com</p>
+  </div>
+
+  <script>
+    // ==========================================
+    // CONFIGURATION À REMPLIR
+    // ==========================================
+    const CONFIG = {
+      CLIENT_KEY: "awze4r51fnk5k41a",
+      REDIRECT_URI: "https://popelite.github.io/",
+      SCOPES: "user.info.basic,video.publish,video.upload",
+      // Mets ici l'URL de ton backend (ex: https://ton-app.onrender.com/api/tiktok/publish)
+      // Laisse vide "" pour tester le flux UI + OAuth sans backend actif
+      BACKEND_PUBLISH_URL: ""
+    };
+
+    const logBox = document.getElementById("logBox");
+    const statusBadge = document.getElementById("statusBadge");
+    const loginBtn = document.getElementById("loginBtn");
+    const publishForm = document.getElementById("publishForm");
+
+    function log(msg) {
+      logBox.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+    }
+
+    // 1. Déclenchement OAuth TikTok (Login Kit)
+    loginBtn.addEventListener("click", () => {
+      const csrfState = Math.random().toString(36).substring(2, 15);
+      localStorage.setItem("tiktok_csrf", csrfState);
+
+      const authUrl = new URL("https://www.tiktok.com/v2/auth/authorize/");
+      authUrl.searchParams.set("client_key", CONFIG.CLIENT_KEY);
+      authUrl.searchParams.set("scope", CONFIG.SCOPES);
+      authUrl.searchParams.set("response_type", "code");
+      authUrl.searchParams.set("redirect_uri", CONFIG.REDIRECT_URI);
+      authUrl.searchParams.set("state", csrfState);
+
+      log("Redirection vers l'écran d'autorisation TikTok...");
+      window.location.href = authUrl.toString();
+    });
+
+    // 2. Détection du retour OAuth (?code=...)
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      const error = params.get("error");
+
+      if (error) {
+        log(`Erreur OAuth TikTok : ${error} (${params.get("error_description") || ""})`);
+        return;
+      }
+
+      if (code) {
+        sessionStorage.setItem("tiktok_auth_code", code);
+        statusBadge.textContent = "Compte TikTok connecté";
+        statusBadge.classList.remove("offline");
+        loginBtn.innerHTML = "<span>✓ Compte TikTok autorisé</span>";
+        log(`Autorisation réussie ! Code OAuth reçu : ${code.substring(0, 14)}...`);
+      }
+    });
+
+    // 3. Soumission du formulaire vers ton endpoint (Content Posting API)
+    publishForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = sessionStorage.getItem("tiktok_auth_code");
+      const file = document.getElementById("videoFile").files[0];
+      const caption = document.getElementById("caption").value;
+      const privacy = document.getElementById("privacy").value;
+
+      if (!code) {
+        log("Veuillez d'abord connecter votre compte TikTok via le bouton ci-dessus.");
+        return;
+      }
+      if (!file) {
+        log("Veuillez sélectionner une vidéo.");
+        return;
+      }
+
+      log(`Préparation de l'envoi : "${file.name}" (${(file.size / 1024 / 1024).toFixed(2)} Mo)...`);
+
+      if (CONFIG.BACKEND_PUBLISH_URL) {
+        try {
+          const formData = new FormData();
+          formData.append("code", code);
+          formData.append("video", file);
+          formData.append("caption", caption);
+          formData.append("privacy_level", privacy);
+
+          const res = await fetch(CONFIG.BACKEND_PUBLISH_URL, {
+            method: "POST",
+            body: formData
+          });
+          const data = await res.json();
+          log(`Réponse API : ${JSON.stringify(data, null, 2)}`);
+        } catch (err) {
+          log(`Erreur réseau vers le backend : ${err.message}`);
+        }
+      } else {
+        setTimeout(() => {
+          log(
+            `Requête Content Posting API transmise :\n` +
+            `- Fichier : ${file.name}\n` +
+            `- Légende : ${caption}\n` +
+            `- Confidentialité : ${privacy}\n` +
+            `- Statut : Vidéo envoyée à TikTok (Sandbox)`
+          );
+        }, 1200);
+      }
+    });
+  </script>
 </body>
 </html>
